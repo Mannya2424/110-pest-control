@@ -1,0 +1,11 @@
+// Renders each toy model to a transparent still for the service cards and page headers.
+import * as T from 'three'; import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'; import * as X from './models.js';
+const S = { roach: [X.roach, .95, -.6, .85], rat: [X.rat, .1, -.6, .42], mosquito: [X.mosquito, .1, -.65, .4], spider: [X.spider, 0, -.85, .7], bedbug: [X.bedbug, 0, -.65, .85], preventive: [X.shieldhouse, 0, -.35, .22], report: [X.report, 0, -.2, .28], building: [X.building, 0, -.4, .2], ant: [X.ant, 0, -.5, .45], ladybug: [X.ladybug, 0, -.75, .55] };
+window.shoot = (id, px) => {
+  const [make, , ry, el] = S[id], r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(px, px); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1;
+  const s = new T.Scene(), o = make(); s.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = .42; if (id === 'ladybug') o.userData.wings.forEach(w => w.visible = false); if (id === 'roach') { const a = X.at(X.ant(), 1.35, 0, 1.35, .35, .62), b = X.at(X.ant(), .05, 0, 1.6, .1, .62); o.add(a, b); }
+  o.rotation.y = ry; s.add(o); const b = new T.Box3().setFromObject(o), c = b.getCenter(new T.Vector3()), R = b.getBoundingSphere(new T.Sphere()).radius;
+  const f = new T.Mesh(new T.PlaneGeometry(60, 60), new T.ShadowMaterial({ opacity: .2 })); f.rotation.x = -Math.PI / 2; f.position.y = b.min.y; f.receiveShadow = true; s.add(f);
+  s.add(new T.HemisphereLight(0xeaf7ff, 0xe7d3b0, 1.1)); const d = new T.DirectionalLight(0xfff1d6, 3.1); d.position.set(c.x - R * 2, c.y + R * 3.4, c.z + R * 2.6); d.target.position.copy(c); d.castShadow = true; d.shadow.mapSize.set(2048, 2048); d.shadow.radius = 6; d.shadow.normalBias = R * .01; Object.assign(d.shadow.camera, { left: -R * 1.6, right: R * 1.6, top: R * 1.6, bottom: -R * 1.6, near: .1, far: R * 9 }); s.add(d, d.target);
+  X.eyeGlow.emissiveIntensity = 0; const cam = new T.PerspectiveCamera(24, 1, .1, 400), D = R / Math.sin(.2094) * .93; cam.position.set(c.x, c.y + Math.sin(el) * D, c.z + Math.cos(el) * D); cam.lookAt(c); r.render(s, cam); return r.domElement.toDataURL('image/png');
+};
