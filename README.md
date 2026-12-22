@@ -20,4 +20,9 @@ Every page is generated, so don't edit the `.html` files by hand.
 ## Quote form
 
 The form posts to FormSubmit, which emails pestcontrol110@outlook.com and then sends the visitor to `/thanks/` or `/es/gracias/`.
-Links like `/contact/?pest=wdo` preselect the service. The keys are in `CHOICES` in `_build/content.py`.
+Links like `/contact/?pest=rats` preselect the service. The keys are in `CHOICES` in `_build/content.py`.
+
+## Policies and WDO
+
+- Policy pages (privacy, terms, cookies, refunds, accessibility) live in `_build/legal.py`. Update them, and `UPDATED`, before adding analytics, ads, embeds, a new form service or a mailing list.
+- `WDO_LIVE` in `_build/content.py` hides all WDO inspection content. Set it to `True` only once the state shows the termite/WDO category on the business license, then rebuild.

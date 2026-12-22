@@ -7,7 +7,7 @@ import { ladybug, eyeGlow } from './models.js';
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t), span = (p, a, b) => ease(clamp((p - a) / (b - a)));
 
 export function start(stage, ui) {
-  const holder = stage.querySelector('.stage-view'), canvas = document.createElement('canvas');
+  const holder = stage.querySelector('.stage-view'), canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
   const gl = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; gl.toneMapping = T.NeutralToneMapping; gl.toneMappingExposure = 1;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 4, 140), H = build(), bug = ladybug();

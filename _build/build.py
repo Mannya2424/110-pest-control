@@ -6,19 +6,26 @@
 import hashlib, html, json, os, re, sys, urllib.parse
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
-from content import UI, SERVICES, SHORT, PAGES, HOME, FINDER, FAQ, CHOICES, SERVICE_KEYS, PHONE  # noqa: E402
+from content import WDO_LIVE, UI, SERVICES, SHORT, PAGES, HOME, FINDER, FAQ, CHOICES, SERVICE_KEYS, PHONE  # noqa: E402
 from scenes import cutaway  # noqa: E402
+from legal import LEGAL, UPDATED, LLC, ADDR  # noqa: E402
+PAGES.update(LEGAL)
 
 SITE, TEL, SMS, MAIL = "https://110pestcontrol.com", "tel:+17863683883", "sms:+17863683883", "pestcontrol110@outlook.com"
 LANGS = ("en", "es")
+ALT = {"roach": ("3D model of a cockroach and two ants", "Modelo 3D de una cucaracha y dos hormigas"), "rat": ("3D model of a rat", "Modelo 3D de una rata"), "mosquito": ("3D model of a mosquito", "Modelo 3D de un mosquito"), "spider": ("3D model of a black widow spider", "Modelo 3D de una araña viuda negra"),
+       "bedbug": ("3D model of a bed bug", "Modelo 3D de una chinche de cama"), "preventive": ("3D model of a house behind a red shield with a check mark", "Modelo 3D de una casa detrás de un escudo rojo con una marca de verificación"), "building": ("3D model of an apartment building with palm trees", "Modelo 3D de un edificio de apartamentos con palmeras"),
+       "report": ("3D model of a checklist and a magnifying glass over termites in a wood beam", "Modelo 3D de una lista y una lupa sobre termitas en una viga de madera"), "ladybug": ("3D model of a red ladybug with black spots", "Modelo 3D de una mariquita roja con manchas negras")}
 TOYS = ["roach", "rat", "mosquito", "spider", "bedbug", "preventive"]
 WA = {l: "https://wa.me/17863683883?text=" + urllib.parse.quote(m) for l, m in
       {"en": "Hi! I'd like a free pest control quote.", "es": "¡Hola! Me gustaría un presupuesto gratis para control de plagas."}.items()}
-T = {"en": {"text": "Text us", "msg": "Prefer to message?", "call": "Call or text", "email": "Email", "mail": "Mailing address", "area": "Service area", "areav": "Broward &amp; Miami-Dade, plus Palm Beach to Key Largo",
-            "form": ["Name", "Phone", "Email", "City or ZIP", "What do you need help with?", "Anything else we should know?", "Request my free quote"], "lic": "Licensed &amp; insured · Florida License #JB500877",
+T = {"en": {"co": "Company", "licn": "Florida license", "text": "Text us", "msg": "Prefer to message?", "call": "Call or text", "email": "Email", "mail": "Mailing address", "area": "Service area", "areav": "Broward &amp; Miami-Dade, plus Palm Beach to Key Largo",
+            "form": ["Name", "Phone", "Email", "City or ZIP", "What do you need help with?", "What's going on?", "Send my quote request"], "opt": "optional", "req": "Fields marked optional can be left blank.",
+            "agree": '110 Pest Control LLC may call, text or email me about this request. This doesn\'t sign me up for advertising. I\'ve read the <a href="/privacy/">privacy policy</a>.', "agreev": "Yes, contact me about this request (not advertising)", "lic": "Licensed &amp; insured · Florida License #JB500877",
             "rights": "All rights reserved.", "back": "Back to the homepage", "note": "Good to know", "nf_t": "Page not found", "nf_h": "Nothing hiding here.", "nf_p": "That page moved or never existed. Try the homepage, or call us at " + PHONE + "."},
-     "es": {"text": "Enviar texto", "msg": "¿Prefiere escribir?", "call": "Llamadas o textos", "email": "Correo electrónico", "mail": "Dirección postal", "area": "Área de servicio", "areav": "Broward y Miami-Dade, además de Palm Beach a Key Largo",
-            "form": ["Nombre", "Teléfono", "Correo electrónico", "Ciudad o código postal", "¿Con qué necesita ayuda?", "¿Algo más que debamos saber?", "Pedir mi presupuesto gratis"], "lic": "Con licencia y seguro · Licencia de Florida #JB500877",
+     "es": {"co": "Compañía", "licn": "Licencia de Florida", "text": "Enviar texto", "msg": "¿Prefiere escribir?", "call": "Llamadas o textos", "email": "Correo electrónico", "mail": "Dirección postal", "area": "Área de servicio", "areav": "Broward y Miami-Dade, además de Palm Beach a Key Largo",
+            "form": ["Nombre", "Teléfono", "Correo electrónico", "Ciudad o código postal", "¿Con qué necesita ayuda?", "¿Qué está pasando?", "Enviar mi solicitud"], "opt": "opcional", "req": "Los campos marcados como opcionales se pueden dejar en blanco.",
+            "agree": '110 Pest Control LLC puede llamarme, enviarme textos o correos sobre esta solicitud. Esto no me suscribe a publicidad. He leído la <a href="/es/privacidad/">política de privacidad</a>.', "agreev": "Sí, contácteme sobre esta solicitud (sin publicidad)", "lic": "Con licencia y seguro · Licencia de Florida #JB500877",
             "rights": "Todos los derechos reservados.", "back": "Volver al inicio", "note": "Bueno saberlo"}}
 FIELDS = {"en": ["name", "phone", "email", "location", "pest", "message"], "es": ["nombre", "telefono", "email", "ubicacion", "plaga", "mensaje"]}
 
@@ -46,7 +53,7 @@ def msg(l, label=True):
 
 def header(l, key):
     t = UI[l]; home = url("home", l)
-    nav = [(url("services", l), t["services"], "services"), (url("commercial", l), PAGES["commercial"][l]["nav"], "commercial"), (url("wdo", l), PAGES["wdo"][l]["nav"], "wdo"),
+    nav = [(url("services", l), t["services"], "services"), (url("commercial", l), PAGES["commercial"][l]["nav"], "commercial"), *([(url("wdo", l), PAGES["wdo"][l]["nav"], "wdo")] if WDO_LIVE else []),
            (home + "#about", t["about"], ""), (home + "#faq", t["faq"], ""), (url("contact", l), t["contact"], "contact")]
     links = "".join(f'<a href="{u}"{" aria-current=\"page\"" if k and k == key else ""}>{n}</a>' for u, n, k in nav)
     lang = "".join(f'<a href="{url(key, x) if key != "404" else url("home", x)}" lang="{x}" hreflang="{x}"{" aria-current=\"true\"" if x == l else ""}>{x.upper()}</a>' for x in LANGS)
@@ -62,16 +69,17 @@ def header(l, key):
 
 def footer(l):
     t = UI[l]
-    links = [(svc(i, l), SERVICES[i][l]["name"]) for i in range(6)] + [(url("wdo", l), PAGES["wdo"][l]["nav"]), (url("commercial", l), PAGES["commercial"][l]["nav"]), (url("contact", l), t["contact"])]
+    links = [(svc(i, l), SERVICES[i][l]["name"]) for i in range(6)] + ([(url("wdo", l), PAGES["wdo"][l]["nav"])] if WDO_LIVE else []) + [(url("commercial", l), PAGES["commercial"][l]["nav"]), (url("contact", l), t["contact"])]
     return f'''<footer class="site-footer"><div class="wrap foot-in">
   <img src="/images/logo-full.jpg" alt="110 Pest Control Services" class="foot-logo" width="900" height="774" loading="lazy">
-  <div><p><strong>110 Pest Control Services</strong><br>{T[l]["lic"]}</p>
+  <div><p><strong>110 Pest Control Services</strong><br>{LLC}<br>{T[l]["lic"]}<br>{ADDR}</p>
     <p><a href="{TEL}">{PHONE}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p>
     <p class="socials"><a href="https://www.facebook.com/share/1Erh5J9veK/" target="_blank" rel="noopener">{ICON["fb"]}Facebook</a><a href="https://www.instagram.com/110pestcontrol/" target="_blank" rel="noopener">{ICON["ig"]}Instagram</a></p></div>
   <nav class="foot-nav" aria-label="{t["services"]}">{"".join(f'<a href="{u}">{n}</a>' for u, n in links)}</nav>
-  <p class="fine">© <span id="year">2026</span> 110 Pest Control Services. {T[l]["rights"]}</p>
+  <nav class="foot-legal" aria-label="{t["legal"]}">{"".join(f'<a href="{url(k, l)}">{LEGAL[k][l]["nav"]}</a>' for k in LEGAL)}</nav>
+  <p class="fine">© <span id="year">2026</span> {LLC}. {T[l]["rights"]}</p>
 </div></footer>
-<div class="bar"><a href="{TEL}" class="bar-call">{t["mb_call"]}</a><a href="{WA[l]}" class="bar-wa" target="_blank" rel="noopener">WhatsApp</a><a href="{url("contact", l)}" class="bar-quote">{t["mb_quote"]}</a></div>'''
+<nav class="bar" aria-label="{t["contact"]}"><a href="{TEL}" class="bar-call">{t["mb_call"]}</a><a href="{WA[l]}" class="bar-wa" target="_blank" rel="noopener">WhatsApp</a><a href="{url("contact", l)}" class="bar-quote">{t["mb_quote"]}</a></nav>'''
 
 
 def page(l, key, title, desc, body, ld=None, index=True, cls=""):
@@ -115,7 +123,7 @@ def page(l, key, title, desc, body, ld=None, index=True, cls=""):
 '''
 
 
-BIZ = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": SITE + "/#business", "name": "110 Pest Control Services", "slogan": "Experts in All Pests", "telephone": "+1-786-368-3883", "email": MAIL,
+BIZ = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": SITE + "/#business", "name": "110 Pest Control Services", "legalName": LLC, "telephone": "+1-786-368-3883", "email": MAIL,
        "image": SITE + "/images/logo-full.jpg", "url": SITE + "/", "address": {"@type": "PostalAddress", "addressLocality": "Hollywood", "addressRegion": "FL", "addressCountry": "US"},
        "areaServed": ["Broward County, FL", "Miami-Dade County, FL", "Palm Beach County, FL", "Key Largo, FL"], "knowsLanguage": ["en", "es"],
        "sameAs": ["https://www.facebook.com/share/1Erh5J9veK/", "https://www.instagram.com/110pestcontrol/"]}
@@ -128,11 +136,13 @@ def form(l):
     return f'''<form class="quote" action="https://formsubmit.co/{MAIL}" method="POST">
   <input type="hidden" name="_subject" value="{"New quote request from the website" if l == "en" else "Nueva solicitud de presupuesto (sitio en español)"}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="{SITE}{url("thanks", l)}">
   <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="hint">{T[l]["req"]}</p>
   <label>{f[4]}<select name="{n[4]}">{opts}</select></label>
   <label>{f[0]}<input type="text" name="{n[0]}" autocomplete="name" required></label>
-  <div class="row"><label>{f[1]}<input type="tel" name="{n[1]}" autocomplete="tel" required></label><label>{f[2]}<input type="email" name="{n[2]}" autocomplete="email"></label></div>
-  <label>{f[3]}<input type="text" name="{n[3]}" autocomplete="postal-code"></label>
-  <label>{f[5]}<textarea name="{n[5]}" rows="4"></textarea></label>
+  <div class="row"><label>{f[1]}<input type="tel" name="{n[1]}" autocomplete="tel" required></label><label><span>{f[2]} <small>({T[l]["opt"]})</small></span><input type="email" name="{n[2]}" autocomplete="email"></label></div>
+  <label><span>{f[3]} <small>({T[l]["opt"]})</small></span><input type="text" name="{n[3]}" autocomplete="postal-code"></label>
+  <label><span>{f[5]} <small>({T[l]["opt"]})</small></span><textarea name="{n[5]}" rows="4"></textarea></label>
+  <label class="agree"><input type="checkbox" name="{("consent", "consentimiento")[l == "es"]}" value="{T[l]["agreev"]}" required><span>{T[l]["agree"]}</span></label>
   <button type="submit" class="btn btn-red btn-lg">{f[6]}</button>
 </form>'''
 
@@ -142,17 +152,17 @@ def contact(l, h="h2"):
     return f'''<section class="contact" id="contact"><div class="wrap contact-in">
   <div><{h}>{p["h1"]}</{h}><p class="lead">{p["lead"]}</p>
     <a class="big-phone" href="{TEL}">{PHONE}</a>{msg(l, False)}
-    <dl><dt>{t["email"]}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>{t["area"]}</dt><dd>{t["areav"]}</dd><dt>{t["mail"]}</dt><dd>1801 Polk St. Unit #220476<br>Hollywood, FL 33022</dd></dl></div>
+    <dl><dt>{t["email"]}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>{t["area"]}</dt><dd>{t["areav"]}</dd><dt>{t["mail"]}</dt><dd>1801 Polk St. Unit #220476<br>Hollywood, FL 33022</dd><dt>{t["co"]}</dt><dd>{LLC}<br>{t["licn"]} #JB500877</dd></dl></div>
   {form(l)}
 </div></section>'''
 
 
-def tiles(l, skip=None):
-    return '<ul class="tiles">' + "".join(f'<li><a href="{svc(i, l)}">{toy(TOYS[i])}<h3>{SERVICES[i][l]["name"]}</h3><p>{SHORT[l][i]}</p></a></li>' for i in range(6) if i != skip) + "</ul>"
+def tiles(l, skip=None, h="h3"):
+    return '<ul class="tiles">' + "".join(f'<li><a href="{svc(i, l)}">{toy(TOYS[i])}<{h}>{SERVICES[i][l]["name"]}</{h}><p>{SHORT[l][i]}</p></a></li>' for i in range(6) if i != skip) + "</ul>"
 
 
 def doors(l):
-    return '<div class="doors">' + "".join(f'<a class="door door-{k}" href="{url(k, l)}">{toy(img, 520)}<span><h3>{PAGES[k][l]["h1"]}</h3><p>{PAGES[k][l]["lead"]}</p><b>{PAGES[k][l]["cta"] if k == "x" else UI[l]["learn_more"]}</b></span></a>' for k, img in (("commercial", "building"), ("wdo", "report"))) + "</div>"
+    return '<div class="doors">' + "".join(f'<a class="door door-{k}" href="{url(k, l)}">{toy(img, 520, alt=ALT[img][l == "es"])}<span><h3>{PAGES[k][l]["h1"]}</h3><p>{PAGES[k][l]["lead"]}</p><b>{UI[l]["learn_more"]} {PAGES[k][l]["short"]}</b></span></a>' for k, img in (("commercial", "building"), ("wdo", "report")) if k in PAGES) + "</div>"
 
 
 def strip(l, text=None):
@@ -169,7 +179,7 @@ def hero(l, trail, h1, lead, img, cta, key):
     return f'''<section class="phero"><div class="wrap phero-in">
   <div>{crumbs(l, trail)}<h1>{h1}</h1><p class="lead">{lead}</p>
     <div class="cta"><a class="btn btn-red btn-lg" href="{TEL}">{UI[l]["call_now"]}</a><a class="btn btn-line btn-lg" href="{quote(l, key)}">{cta}</a></div>{msg(l)}</div>
-  <div class="phero-art">{toy(img, 640, True)}</div>
+  <div class="phero-art">{toy(img, 640, True, ALT[img][l == "es"])}</div>
 </div></section>'''
 
 
@@ -198,14 +208,14 @@ def build_focus(k, l):
 def build_services(l):
     p, t = PAGES["services"][l], UI[l]
     body = f'''<section class="phero slim"><div class="wrap">{crumbs(l, [(t["services"], None)])}<h1>{p["h1"]}</h1><p class="lead">{p["lead"]}</p></div></section>
-<section class="sec tight"><div class="wrap">{tiles(l)}</div></section><section class="sec tint"><div class="wrap"><h2>{HOME[l]["doors_h"]}</h2>{doors(l)}</div></section>{strip(l)}'''
+<section class="sec tight"><div class="wrap">{tiles(l, h="h2")}</div></section><section class="sec tint"><div class="wrap"><h2>{HOME[l]["doors_h"]}</h2>{doors(l)}</div></section>{strip(l)}'''
     write(p["path"], page(l, "services", p["title"], p["desc"], body))
 
 
 def build_simple(l):
     p = PAGES["contact"][l]; write(p["path"], page(l, "contact", p["title"], p["desc"], contact(l, "h1")))
     p = PAGES["thanks"][l]
-    write(p["path"], page(l, "thanks", p["title"], p["desc"], f'''<section class="phero"><div class="wrap phero-in"><div><h1>{p["h1"]}</h1><p class="lead">{p["lead"]}</p><div class="cta"><a class="btn btn-red btn-lg" href="{TEL}">{UI[l]["call_now"]}</a><a class="btn btn-line btn-lg" href="{url("home", l)}">{T[l]["back"]}</a></div></div><div class="phero-art">{toy("ladybug", 640, True)}</div></div></section>''', index=False))
+    write(p["path"], page(l, "thanks", p["title"], p["desc"], f'''<section class="phero"><div class="wrap phero-in"><div><h1>{p["h1"]}</h1><p class="lead">{p["lead"]}</p><div class="cta"><a class="btn btn-red btn-lg" href="{TEL}">{UI[l]["call_now"]}</a><a class="btn btn-line btn-lg" href="{url("home", l)}">{T[l]["back"]}</a></div></div><div class="phero-art">{toy("ladybug", 640, True, ALT["ladybug"][l == "es"])}</div></div></section>''', index=False))
 
 
 def build_home(l):
@@ -214,7 +224,8 @@ def build_home(l):
     pos = {"rat": (58, 27), "bed": (41, 54), "spider": (78.4, 42), "termite": (50.4, 78), "ant": (30, 89), "roach": (66, 87), "mosq": (93, 77)}
     for pid, target, qk, text in FINDER:
         n, where, line = text[l]
-        pests.append(f'<article class="pest" id="pest-{pid}" data-pest="{pid}"><h3>{n}</h3><p class="where">{where}</p><p>{line}</p><p class="pest-go"><a class="btn btn-lamp" href="{url(target, l)}">{t["learn_more"]}</a><a href="{quote(l, qk)}">{t["free_quote"]}</a></p></article>')
+        go = f'<p class="pest-go"><a class="btn btn-lamp" href="{url(target, l)}">{t["learn_more"]} {n.lower()}</a><a href="{quote(l, qk)}">{t["free_quote"]}</a></p>' if target is not None else ""
+        pests.append(f'<article class="pest" id="pest-{pid}" data-pest="{pid}"><h3>{n}</h3><p class="where">{where}</p><p>{line}</p>{go}</article>')
         chips.append(f'<button type="button" data-pick="{pid}" aria-pressed="false">{n}</button>')
         spots.append(f'<button type="button" tabindex="-1" aria-hidden="true" data-pick="{pid}" style="left:{pos[pid][0]}%;top:{pos[pid][1]}%"></button>')
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ[l])
@@ -243,7 +254,7 @@ def build_home(l):
 <section class="about" id="about"><div class="wrap">
   <div class="over" role="img" aria-label="110%"><span class="over-bar"><i></i></span><b>110%</b></div>
   <div class="two"><div><h2>{h["about_h"]}</h2><p class="lead">{h["about_p"]}</p>{ul(h["about_list"])}<p>{h["about_team"]}</p></div>
-  <div class="bug">{toy("ladybug", 560)}<h3>{h["bug_h"]}</h3><p>{h["bug_p"]}</p></div></div>
+  <div class="bug">{toy("ladybug", 560, alt=ALT["ladybug"][l == "es"])}<h3>{h["bug_h"]}</h3><p>{h["bug_p"]}</p></div></div>
 </div></section>
 <section class="sec" id="faq"><div class="wrap faq-in"><h2>{h["faq_h"]}</h2><div class="faq">{faq}</div></div></section>
 <section class="area"><div class="wrap"><h2>{h["area_h"]}</h2><p>{h["area_p"]}</p>{ul(h["areas"], "areas")}</div></section>
@@ -253,8 +264,17 @@ def build_home(l):
     write(url("home", l), page(l, "home", h["title"], h["desc"], body, ld, cls="home"))
 
 
+def build_legal(k, l):
+    p, t = PAGES[k][l], UI[l]
+    def block(x): return "<ul class=\"dots\">" + "".join(f"<li>{i}</li>" for i in x) + "</ul>" if isinstance(x, list) else f"<p>{x}</p>"
+    secs = "".join(f"<h2>{h}</h2>" + "".join(block(b) for b in bs) for h, bs in p["s"])
+    body = f'''<section class="phero slim"><div class="wrap">{crumbs(l, [(p["nav"], None)])}<h1>{p["h1"]}</h1><p class="lead">{p["lead"]}</p></div></section>
+<section class="sec tight"><div class="wrap legal"><p class="updated">{t["updated"]} {UPDATED[l]}</p>{secs}</div></section>'''
+    write(p["path"], page(l, k, f'{p["nav"]} | 110 Pest Control Services', p["desc"], body))
+
+
 def sitemap():
-    keys = ["home", "services", *range(6), "wdo", "commercial", "contact"]; out = []
+    keys = ["home", "services", *range(6), *(["wdo"] if WDO_LIVE else []), "commercial", "contact", *LEGAL]; out = []
     for k in keys:
         alt = "".join(f'    <xhtml:link rel="alternate" hreflang="{x}" href="{SITE}{url(k, x)}"/>\n' for x in LANGS)
         out += [f"  <url>\n    <loc>{SITE}{url(k, l)}</loc>\n{alt}  </url>" for l in LANGS]
@@ -265,7 +285,9 @@ def sitemap():
 for l in LANGS:
     build_home(l); build_services(l); build_simple(l)
     for i in range(6): build_service(i, l)
-    for k in ("wdo", "commercial"): build_focus(k, l)
+    for k in ("wdo", "commercial"):
+        if k in PAGES: build_focus(k, l)
+    for k in LEGAL: build_legal(k, l)
 t = T["en"]
-write("/404.html", page("en", "404", t["nf_t"] + " | 110 Pest Control Services", t["nf_t"], f'<section class="phero"><div class="wrap phero-in"><div><h1>{t["nf_h"]}</h1><p class="lead">{t["nf_p"]}</p><div class="cta"><a class="btn btn-red btn-lg" href="/">{t["back"]}</a><a class="btn btn-line btn-lg" href="/es/" lang="es">En español</a></div></div><div class="phero-art">{toy("roach", 640, True)}</div></div></section>', index=False))
+write("/404.html", page("en", "404", t["nf_t"] + " | 110 Pest Control Services", t["nf_t"], f'<section class="phero"><div class="wrap phero-in"><div><h1>{t["nf_h"]}</h1><p class="lead">{t["nf_p"]}</p><div class="cta"><a class="btn btn-red btn-lg" href="/">{t["back"]}</a><a class="btn btn-line btn-lg" href="/es/" lang="es">En español</a></div></div><div class="phero-art">{toy("roach", 640, True, ALT["roach"][0])}</div></div></section>', index=False))
 print("pages in sitemap:", sitemap())
