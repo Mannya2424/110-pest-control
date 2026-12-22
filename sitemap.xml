@@ -21,16 +21,6 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://110pestcontrol.com/es/servicios/"/>
   </url>
   <url>
-    <loc>https://110pestcontrol.com/contact/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://110pestcontrol.com/contact/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://110pestcontrol.com/es/contacto/"/>
-  </url>
-  <url>
-    <loc>https://110pestcontrol.com/es/contacto/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://110pestcontrol.com/contact/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://110pestcontrol.com/es/contacto/"/>
-  </url>
-  <url>
     <loc>https://110pestcontrol.com/services/roaches-ants/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://110pestcontrol.com/services/roaches-ants/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://110pestcontrol.com/es/servicios/cucarachas-y-hormigas/"/>
@@ -89,5 +79,35 @@
     <loc>https://110pestcontrol.com/es/servicios/tratamientos-preventivos/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://110pestcontrol.com/services/preventive-treatments/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://110pestcontrol.com/es/servicios/tratamientos-preventivos/"/>
+  </url>
+  <url>
+    <loc>https://110pestcontrol.com/services/wdo-inspections/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://110pestcontrol.com/services/wdo-inspections/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://110pestcontrol.com/es/servicios/inspecciones-wdo/"/>
+  </url>
+  <url>
+    <loc>https://110pestcontrol.com/es/servicios/inspecciones-wdo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://110pestcontrol.com/services/wdo-inspections/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://110pestcontrol.com/es/servicios/inspecciones-wdo/"/>
+  </url>
+  <url>
+    <loc>https://110pestcontrol.com/commercial/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://110pestcontrol.com/commercial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://110pestcontrol.com/es/comercial/"/>
+  </url>
+  <url>
+    <loc>https://110pestcontrol.com/es/comercial/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://110pestcontrol.com/commercial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://110pestcontrol.com/es/comercial/"/>
+  </url>
+  <url>
+    <loc>https://110pestcontrol.com/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://110pestcontrol.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://110pestcontrol.com/es/contacto/"/>
+  </url>
+  <url>
+    <loc>https://110pestcontrol.com/es/contacto/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://110pestcontrol.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://110pestcontrol.com/es/contacto/"/>
   </url>
 </urlset>
