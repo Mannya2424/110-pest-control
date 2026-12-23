@@ -6,8 +6,7 @@
 import hashlib, html, json, os, re, sys, urllib.parse
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
-from content import WDO_LIVE, UI, SERVICES, SHORT, PAGES, HOME, FINDER, FAQ, CHOICES, SERVICE_KEYS, PHONE  # noqa: E402
-from scenes import cutaway  # noqa: E402
+from content import WDO_LIVE, UI, SERVICES, SHORT, PAGES, HOME, FAQ, CHOICES, SERVICE_KEYS, PHONE  # noqa: E402
 from legal import LEGAL, UPDATED, LLC, ADDR  # noqa: E402
 PAGES.update(LEGAL)
 
@@ -220,19 +219,10 @@ def build_simple(l):
 
 def build_home(l):
     h, t = HOME[l], UI[l]
-    pests, chips, spots = [], [], []
-    pos = {"rat": (58, 27), "bed": (41, 54), "spider": (78.4, 42), "termite": (50.4, 78), "ant": (30, 89), "roach": (66, 87), "mosq": (93, 77)}
-    for pid, target, qk, text in FINDER:
-        n, where, line = text[l]
-        go = f'<p class="pest-go"><a class="btn btn-lamp" href="{url(target, l)}">{t["learn_more"]} {n.lower()}</a><a href="{quote(l, qk)}">{t["free_quote"]}</a></p>' if target is not None else ""
-        pests.append(f'<article class="pest" id="pest-{pid}" data-pest="{pid}"><h3>{n}</h3><p class="where">{where}</p><p>{line}</p>{go}</article>')
-        chips.append(f'<button type="button" data-pick="{pid}" aria-pressed="false">{n}</button>')
-        spots.append(f'<button type="button" tabindex="-1" aria-hidden="true" data-pick="{pid}" style="left:{pos[pid][0]}%;top:{pos[pid][1]}%"></button>')
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ[l])
-    body = f'''<section class="stage" id="stage" data-labels='{html.escape(json.dumps({"on": h["lights_on"], "off": h["lights_off"], "pause": t["motion_off"], "play": t["motion_on"], "names": {f[0]: f[3][l][0] for f in FINDER}}, ensure_ascii=False), quote=True)}'>
+    body = f'''<section class="stage" id="stage" data-play="{t["motion_on"]}" data-pause="{t["motion_off"]}">
   <div class="stage-view">
     <picture class="poster"><source media="(max-width:900px)" srcset="/images/hero-m.webp" width="780" height="1400"><img src="/images/hero.webp" alt="{h["scene"]}" width="1600" height="900" fetchpriority="high"></picture>
-    <div class="tag" aria-hidden="true"></div>
     <button class="pause" type="button" hidden>{t["motion_off"]}</button>
   </div>
   <div class="hero-copy"><div class="wrap"><div class="hero-text">
@@ -240,14 +230,6 @@ def build_home(l):
     <div class="cta"><a class="btn btn-red btn-lg" href="{TEL}" aria-label="{t["call_now"]}">{t["mb_call"]}<span class="num">{PHONE}</span></a><a class="btn btn-line btn-lg" href="#contact">{t["free_quote"]}</a></div>
     {msg(l)}{ul(h["trust"], "trust")}
   </div></div></div>
-  <div class="find"><div class="wrap find-in">
-    <div class="find-top"><h2>{h["find_h"]}</h2><p>{h["find_p"]}</p></div>
-    <div class="cut">{cutaway()}{"".join(spots)}</div>
-    <div class="find-panel" aria-live="polite">
-      <article class="pest start on"><h3>{h["find_start_t"]}</h3><p>{h["find_start"]}</p></article>{"".join(pests)}
-    </div>
-    <div class="find-ctl"><div class="chips">{"".join(chips)}</div><div class="find-row"><button type="button" class="switch" aria-pressed="false">{h["lights_on"]}</button><p class="score"><b>0</b> {h["of"]} 7 {h["found"]}</p></div><a class="skip-find" href="#services">{h["skip"]}</a><p class="done" hidden>{h["find_done"]} <a href="#contact">{t["free_quote"]}</a></p></div>
-  </div></div>
 </section>
 <section class="sec" id="services"><div class="wrap"><h2>{h["svc_h"]}</h2>{tiles(l)}</div></section>
 <section class="sec tint"><div class="wrap"><h2>{h["doors_h"]}</h2>{doors(l)}</div></section>

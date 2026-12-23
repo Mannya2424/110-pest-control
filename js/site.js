@@ -17,16 +17,11 @@
 
   // ---------- the house ----------
   const stage = $('#stage'); if (!stage) return;
-  const L = JSON.parse(stage.dataset.labels), found = new Set(), score = $('.score b', stage), done = $('.done', stage), sw = $('.switch', stage), pause = $('.pause', stage); let shown = null, api = null, lights = false;
-  const show = id => { if (id === shown) return; shown = id; $$('.pest', stage).forEach(p => p.classList.toggle('on', p.dataset.pest === id)); $$('.chips button', stage).forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === id)); };
-  const find = id => { show(id); if (!found.has(id)) { found.add(id); score.textContent = found.size; $$(`[data-pick="${id}"]`, stage).forEach(b => b.classList.add('got')); if (found.size === 7) done.hidden = false; } };
-  stage.addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b) { find(b.dataset.pick); api && api.choose(b.dataset.pick); } });
-  sw.addEventListener('click', () => { lights = !lights; sw.setAttribute('aria-pressed', lights); sw.textContent = lights ? L.off : L.on; stage.classList.toggle('lit', lights); api && api.lights(lights); });
+  const pause = $('.pause', stage);
   const flat = () => root.classList.remove('is3d');
   if (!root.classList.contains('is3d')) return;
   const go = () => import(new URL('stage.js', document.querySelector('script[src*="site.js"]').src).href).then(m => {
-    api = m.start(stage, { ids: Object.keys(L.names), names: L.names, tag: $('.tag', stage), found: find, reduced: false });
-    let still = false; pause.hidden = false; pause.addEventListener('click', () => { still = !still; pause.textContent = still ? L.play : L.pause; api.pause(still); });
+    const api = m.start(stage); let still = false; pause.hidden = false; pause.addEventListener('click', () => { still = !still; pause.textContent = still ? stage.dataset.play : stage.dataset.pause; api.pause(still); });
   }).catch(e => { console.warn('3D unavailable', e); flat(); });
   const idle = window.requestIdleCallback || (f => setTimeout(f, 200)); document.readyState === 'complete' ? idle(go) : addEventListener('load', () => idle(go));
 })();

@@ -1,12 +1,12 @@
-// The dollhouse: a two-storey South Florida home whose front swings open.
+// The dollhouse: a two-storey South Florida home for the homepage.
 import * as T from 'three';
-import { M, mesh, group, at, box, ball, cyl, tube, roach, ant, bedbug, termite, spider, mosquito, rat, palm, bush, tech } from './models.js';
+import { M, mesh, group, at, box, ball, cyl, tube, ant, mosquito, palm, bush, tech } from './models.js';
 
 const CREAM = 0xf7e6c6, TEAL = 0x2a8f89, TERRA = 0xd36f42, INK = 0x211915, WOOD = 0xb98253, RED = 0xc4161c, WHITE = 0xfffaf0;
 const W = 5, D = 2.3, F2 = 3.2, EAVE = 6.3, APEX = 9.3;
 
 function arch(cx, y0, y1, r) { const p = new T.Path(); p.moveTo(cx - r, y0); p.lineTo(cx + r, y0); p.lineTo(cx + r, y1); p.absarc(cx, y1, r, 0, Math.PI); p.lineTo(cx - r, y0); return p; }
-function facadeHalf() { // right half, hinged at x=W; left is a mirror
+function facadeHalf() { // right half; left is a mirror
   const s = new T.Shape(); s.moveTo(W, 0); s.lineTo(W, EAVE); s.lineTo(0, APEX); s.lineTo(0, 2.55); s.absarc(0, 1.7, .85, Math.PI / 2, 0, true); s.lineTo(.85, 0); s.closePath();
   s.holes.push(arch(2.9, .85, 1.65, .72), arch(2.9, 4, 4.75, .62));
   const g = new T.Group(), wall = mesh(new T.ExtrudeGeometry(s, { depth: .2, bevelEnabled: false, curveSegments: 20 }), CREAM, [0, 0, 0]); g.add(wall);
@@ -39,7 +39,7 @@ function roof() {
   im.castShadow = im.receiveShadow = true; g.add(im); g.add(cyl(.22, .22, D * 2 + 1, 0xc05f38, [0, APEX + .16, 0], [Math.PI / 2, 0, 0])); return g;
 }
 
-function rooms(bugs) {
+function rooms() {
   const g = new T.Group(); const add0 = g.add.bind(g); g.add = (...k) => { k.flat(9).forEach(o => o && add0(o)); return g; };
   const wallp = (c, x, y, w, h) => box(w, h, .06, c, [x, y, -D + .16], null, .01);
   g.add(box(W * 2, .22, D * 2, 0xc9995f, [0, .0, 0]), box(W * 2, .24, D * 2, WOOD, [0, F2, 0]), box(W * 2, .22, D * 2, WOOD, [0, EAVE, 0]),
@@ -74,26 +74,17 @@ function rooms(bugs) {
     tube([[2.7, 1.2, -1.6], [2.7, .85, -1.6], [2.95, .7, -1.6], [2.95, .15, -1.6]], .07, 0xb7c1c6), cyl(.14, .14, .5, 0xf0c04a, [1.95, .4, -1.6]), cyl(.12, .14, .45, 0x4aa06a, [3.4, .37, -1.5]), box(.8, .05, .6, 0xd9e2e4, [2.7, 1.29, -1.4]), tube([[2.7, 1.28, -1.75], [2.7, 1.8, -1.75], [2.7, 1.85, -1.45], [2.7, 1.7, -1.4]], .05, 0xb7c1c6),
     box(1.5, .75, .5, WHITE, [1.6, 2.55, -1.9]), box(1.3, .75, .5, WHITE, [3.1, 2.55, -1.9]), box(.02, .7, .02, 0xc9bda3, [1.6, 2.55, -1.64]), box(.02, .7, .02, 0xc9bda3, [3.1, 2.55, -1.64]));
 
-  // where everyone hides
-  const put = (id, o, x, y, z, ry, s) => { at(o, x, y, z, ry, s); g.add(o); (bugs[id] ||= []).push(o); return o; };
-  put('rat', rat(), .75, EAVE + .1, .75, -.35, .62);
-  put('bed', bedbug(), -1.75, F2 + .84, .05, -.5, .62); put('bed', bedbug(), -1.15, F2 + .84, -.3, 2.4, .5); put('bed', bedbug(), -2.75, F2 + .77, .05, -1.2, .42);
-  const sp = put('spider', spider(), 4.05, F2 + 1.6, .35, -1.3, .62); sp.add(tube([[-.34, .9, 0], [-.34, 2.1, 0]], .012, 0xffffff, 2));
-  [[-.1, 2.6, .9], [.1, 2.05, -.5], [0, 1.5, 2.6], [.02, .95, .6]].forEach(([x, y, r], i) => { const t = put('termite', termite(), x, y, D - .02, 0, .62); t.rotation.set(Math.PI / 2, r, 0, 'ZXY'); });
-  for (let i = 0; i < 7; i++) put('ant', ant(), -3.9 + i * .42, .18, 1.05 + Math.sin(i) * .14, 0, .5);
-  g.add(cyl(.32, .28, .05, WHITE, [-.95, .2, 1.05]), cyl(.17, .17, .09, 0xc98f55, [-.95, .27, 1.05]));
-  put('roach', roach(), 2.45, .14, -.75, -.7, .6); put('roach', roach(), 3.1, .14, -.35, -2.2, .48); put('roach', roach(), 1.95, 1.29, -1.15, -.2, .4);
   return g;
 }
 
 export function build() {
-  const root = new T.Group(), bugs = {}, spots = {};
+  const root = new T.Group(), mosquitoes = [];
   // island
   root.add(mesh(new T.CylinderGeometry(10.6, 10.4, .55, 72), 0x79b35c, [0, -.4, .7], null, [1, 1, .72]), mesh(new T.CylinderGeometry(10.35, 9.4, 1.1, 72), 0xa9744a, [0, -1.2, .7], null, [1, 1, .72]));
   root.add(box(W * 2 + .5, .3, D * 2 + .5, 0xe2cfa9, [0, -.1, 0]));
   for (let i = 0; i < 5; i++) root.add(box(1.7 - i * .02, .1, .72, i % 2 ? 0xead3a6 : 0xf3dfb6, [0, -.1, 3.05 + i * .86], [0, (i % 2 ? 1 : -1) * .03, 0]));
-  const inside = rooms(bugs); root.add(inside, roof());
-  let climber; const hinge = [1, -1].map(s => { const m = new T.Group(), h = new T.Group(), f = facadeHalf(); m.scale.x = s; h.position.set(W, 0, D); f.position.x = -W; h.add(f); if (s > 0) { climber = vine(); f.add(climber); } m.add(h); root.add(m); h.userData.glass = f.userData.glass; return h; });
+  root.add(rooms(), roof());
+  for (const s of [1, -1]) { const m = new T.Group(), f = facadeHalf(); m.scale.x = s; f.position.z = D; if (s > 0) f.add(vine()); m.add(f); root.add(m); }
   const palms = [at(palm(8.4, -.9), -7.6, -.15, .2), at(palm(9.6, 1.1), 7.7, -.15, -.6), at(palm(5.6, -.7), 8.9, -.15, 2.6, .4, .85)]; root.add(...palms);
   const bushes = [at(bush(1.05), -3, -.15, 3.3), at(bush(1.05), 3, -.15, 3.3)]; root.add(...bushes);
   root.add(at(bush(.9, false), -9, -.15, 2.2), at(bush(.75, false), 6.5, -.15, 3.7));
@@ -101,7 +92,6 @@ export function build() {
   const parade = []; for (let i = 0; i < 9; i++) { const a = at(ant(), 0, 0, 0, 0, .52); root.add(a); parade.push(a); }
   // bucket of standing water
   const pail = group(cyl(.62, .46, .95, 0x6f8fa3, [0, .47, 0]), cyl(.55, .55, .03, M(0xa8e2f3, { roughness: .1 }), [0, .93, 0]), mesh(new T.TorusGeometry(.6, .035, 8, 30, Math.PI), 0x47606f, [0, .95, 0])); root.add(at(pail, 6.7, -.13, 1.7));
-  [[6.3, 1.7, 2.1, .3, .8], [7.3, 2.3, 1.7, 2.4, .65], [6.9, 3.0, 2.0, -.6, .6]].forEach(([x, y, z, r, s]) => { const m = at(mosquito(), x, y, z, r, s); m.userData.home = m.position.clone(); root.add(m); (bugs.mosq ||= []).push(m); });
-  for (const k in bugs) { const v = new T.Vector3(); bugs[k].forEach(b => { b.userData.home ||= b.position.clone(); b.userData.ry = b.rotation.y; v.add(b.position); }); spots[k] = v.divideScalar(bugs[k].length); spots[k].y += .2; }
-  return { root, hinge, vine: climber, palms, crew, parade, bugs, spots, bushes };
+  [[6.3, 1.7, 2.1, .3, .8], [7.3, 2.3, 1.7, 2.4, .65], [6.9, 3.0, 2.0, -.6, .6]].forEach(([x, y, z, r, s]) => { const m = at(mosquito(), x, y, z, r, s); m.userData.home = m.position.clone(); root.add(m); mosquitoes.push(m); });
+  return { root, palms, crew, parade, mosquitoes };
 }

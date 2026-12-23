@@ -119,14 +119,14 @@ LEGAL = {
   "s": [
    ("What we aim for", ["We build toward the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. We test pages with automated tools and with a keyboard. That doesn't catch everything, so we want to hear about what we missed."]),
    ("What we've done", [["Every page works with a keyboard, and you can see where you are", "Text and buttons have strong color contrast, and pages can be zoomed", "Pictures that carry meaning have a text description", "Form fields have labels that screen readers can announce", "The site is in English and Spanish"]]),
-   ("The 3D house", ["The house on our homepage is optional. A button pauses the animation, buttons do the same job as the flashlight, and the same information is on our service pages. If your device is set to reduce motion, you get a still drawing instead."]),
+   ("The 3D house", ["The house on our homepage is optional. It's decoration, and a button pauses the animation. If your device is set to reduce motion, you get a still drawing instead."]),
    ("Tell us about a problem", [f"Email {EM}, or call or text {PH}. Tell us the page and what happened. We can take your request by phone, text or email if the website isn't working for you."])]},
  "es": {"path": "/es/accesibilidad/", "nav": "Accesibilidad", "h1": "Accesibilidad", "desc": "Cómo está hecho 110pestcontrol.com para que funcione para todos, y cómo avisarnos si algo no funciona.",
   "lead": "Todas las personas deben poder usar este sitio. Si algo se lo impide, díganos y lo ayudamos de otra forma en el momento.",
   "s": [
    ("Nuestra meta", ["Trabajamos para cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2, nivel AA. Probamos las páginas con herramientas automáticas y con el teclado. Eso no detecta todo, así que queremos saber qué se nos pasó."]),
    ("Lo que hemos hecho", [["Todas las páginas funcionan con el teclado y se ve en qué parte está", "El texto y los botones tienen buen contraste, y las páginas se pueden ampliar", "Las imágenes con significado tienen una descripción", "Los campos del formulario tienen etiquetas que los lectores de pantalla pueden leer", "El sitio está en español y en inglés"]]),
-   ("La casa en 3D", ["La casa de la página principal es opcional. Un botón pausa la animación, hay botones que hacen lo mismo que la linterna, y la misma información está en las páginas de servicios. Si su dispositivo está configurado para reducir el movimiento, verá un dibujo fijo."]),
+   ("La casa en 3D", ["La casa de la página principal es opcional. Es decorativa, y un botón pausa la animación. Si su dispositivo está configurado para reducir el movimiento, verá un dibujo fijo."]),
    ("Avísenos de un problema", [f"Escriba a {EM}, o llame o envíe un texto al {PH}. Díganos en qué página estaba y qué pasó. Si el sitio no le funciona, podemos tomar su solicitud por teléfono, texto o correo."])]}},
 }
 

@@ -12,7 +12,7 @@ Every page is generated, so don't edit the `.html` files by hand.
 
 ## The 3D house
 
-- `_build/3d/models.js` holds the pests, palms, technicians and other models, `house.js` the dollhouse, `stage.js` the scroll, lighting and flashlight.
+- `_build/3d/models.js` holds the pests, palms, technicians and other models, `house.js` the house, `stage.js` the camera, lighting and animation, `pack.js` merges pieces so it draws fast.
 - Run `sh _build/3d/build.sh` (needs Node) to rebuild `js/stage.js`, then the page build above.
 - `images/toys/*.webp` are stills of the same models. `images/hero*.webp` show while the 3D loads.
 - Devices without WebGL, with reduced motion or with data saver on get the flat drawing from `_build/scenes.py`.

@@ -313,11 +313,6 @@ HOME = {
         "lead": "Pest control for homes and businesses, from the family that treats your home like their own.",
         "trust": ["Licensed &amp; insured, FL #JB500877", "Family owned", "Free estimates", "Hablamos español"],
         "scene": "3D model of a South Florida home with palm trees, two technicians spraying the bushes, ants walking to the front door and a ladybug flying above the roof",
-        "skip": "Skip to services", "find_h": "When the lights go out, they come out.",
-        "find_p": "Seven pests are hiding in here. Move the flashlight to find them.",
-        "lights_on": "Turn the lights on", "lights_off": "Turn the lights off", "found": "found", "of": "of",
-        "find_start_t": "Seven hiding places", "find_start": "Look closely, or pick one below.",
-        "find_done": "That's all seven. In a real house they don't blink at you, so let us do the looking.",
         "svc_h": "What we take care of", "svc_all": "See all services",
         "doors_h": "Running a building, or closing on a home?",
         "about_h": "Why “110”?", "about_p": "Giving 100% isn't enough. That extra 10% is in the details:",
@@ -336,11 +331,6 @@ HOME = {
         "lead": "Control de plagas para casas y negocios, de una familia que trata su casa como si fuera la propia.",
         "trust": ["Con licencia y seguro, FL #JB500877", "Negocio familiar", "Presupuestos gratis", "Español e inglés"],
         "scene": "Modelo 3D de una casa del Sur de Florida con palmeras, dos técnicos fumigando los arbustos, hormigas camino a la puerta y una mariquita volando sobre el techo",
-        "skip": "Ir a los servicios", "find_h": "Cuando se apagan las luces, salen ellas.",
-        "find_p": "Hay siete plagas escondidas aquí. Mueva la linterna para encontrarlas.",
-        "lights_on": "Encender las luces", "lights_off": "Apagar las luces", "found": "encontradas", "of": "de",
-        "find_start_t": "Siete escondites", "find_start": "Mire de cerca o elija una abajo.",
-        "find_done": "Esas son las siete. En una casa de verdad no le van a parpadear, así que déjenos buscarlas a nosotros.",
         "svc_h": "De qué nos encargamos", "svc_all": "Ver todos los servicios",
         "doors_h": "¿Administra un edificio o está por cerrar una casa?",
         "about_h": "¿Por qué “110”?", "about_p": "Dar el 100% no es suficiente. Ese 10% extra está en los detalles:",
@@ -354,22 +344,6 @@ HOME = {
 }
 
 # id, link target (service index or page key), quote-form key, then name / where / line per language
-FINDER = [
-    ("rat", 1, "rodents", {"en": ("Rats and mice", "In the attic", "Scratching overhead at night and droppings in boxes are the usual giveaways. They squeeze in through roof gaps and vents."),
-                "es": ("Ratas y ratones", "En el ático", "Los delatan los arañazos por la noche y el excremento en las cajas. Se cuelan por huecos del techo y rejillas.")}),
-    ("bed", 4, "bedbugs", {"en": ("Bed bugs", "In the bed", "Look along the mattress seams for small rusty or dark spots. They hitch a ride home on luggage and used furniture."),
-                "es": ("Chinches de cama", "En la cama", "Busque manchitas oscuras o color óxido en las costuras del colchón. Llegan en el equipaje y en muebles usados.")}),
-    ("spider", 3, "spiders", {"en": ("Spiders", "In the bathroom corner", "Where there's a web, there are other insects to eat. Clear those out and spiders lose their reason to stay."),
-                "es": ("Arañas", "En el rincón del baño", "Donde hay telaraña, hay otros insectos que comer. Sin ellos, las arañas no tienen por qué quedarse.")}),
-    ("termite", "wdo", "wdo", {"en": ("Termites", "Inside the wall", "They eat wood from the inside, so a wall can look fine for a long time. We inspect and report on them for home sales."),
-                "es": ("Termitas", "Dentro de la pared", "Se comen la madera por dentro, así que una pared puede verse bien por mucho tiempo. Las inspeccionamos para la compra y venta de casas.")}),
-    ("ant", 0, "roaches", {"en": ("Ants", "On the living room rug", "One crumb and a scout brings the whole line. Spraying the ones you see doesn't reach the colony they came from."),
-                "es": ("Hormigas", "En la alfombra de la sala", "Una migaja y una exploradora trae a toda la fila. Rociar las que ve no llega a la colonia de donde salieron.")}),
-    ("roach", 0, "roaches", {"en": ("Roaches", "Under the kitchen sink", "Dark, warm and a dripping pipe: it's all they need. If one runs when you turn on the light, there are usually more."),
-                "es": ("Cucarachas", "Debajo del fregadero", "Oscuridad, calor y una tubería que gotea: no necesitan más. Si una corre cuando enciende la luz, casi siempre hay más.")}),
-    ("mosq", 2, "mosquitoes", {"en": ("Mosquitoes", "In the yard", "A forgotten bucket of water is a nursery. Dump standing water once a week, and let us treat the shade where they rest."),
-                "es": ("Mosquitos", "En el patio", "Un cubo de agua olvidado es un criadero. Vacíe el agua estancada cada semana y déjenos tratar la sombra donde descansan.")}),
-]
 
 FAQ = {
     "en": [
@@ -405,8 +379,5 @@ if not WDO_LIVE:
     PAGES["services"]["en"]["desc"] = "Roach, ant, rodent, mosquito, spider and bed bug control, preventive treatments and building service across South Florida. Free estimates."
     PAGES["services"]["es"]["desc"] = "Control de cucarachas, hormigas, roedores, mosquitos, arañas y chinches, tratamientos preventivos y servicio para edificios en el Sur de Florida."
     HOME["en"]["doors_h"], HOME["es"]["doors_h"] = "Running a building or a business?", "¿Administra un edificio o un negocio?"
-    _t = {"en": ("Termites", "Inside the wall", "They eat wood from the inside, so a wall can look fine for a long time. We don't offer termite service, so if you suspect them, call a company licensed for termites."),
-          "es": ("Termitas", "Dentro de la pared", "Se comen la madera por dentro, así que una pared puede verse bien por mucho tiempo. No ofrecemos servicio de termitas, así que si las sospecha, llame a una compañía con licencia para termitas.")}
-    FINDER = [("termite", None, None, _t) if f[0] == "termite" else f for f in FINDER]
     FAQ["en"] = [(q, "No. We don't offer termite treatments or termite inspections.") if "termites" in q else (q, a) for q, a in FAQ["en"]]
     FAQ["es"] = [(q, "No. No ofrecemos tratamientos ni inspecciones de termitas.") if "termitas" in q else (q, a) for q, a in FAQ["es"]]
